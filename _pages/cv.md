@@ -9,7 +9,7 @@ redirect_from:
 
 {% include base_path %}
 
-[Download full CV (PDF)]({{ base_path }}/files/Koyuncu_CV_Sept26.pdf)
+[Download full CV (PDF)]({{ base_path }}/files/Cv_Koyuncu_Nov26.pdf)
 
 Current Position
 ======
