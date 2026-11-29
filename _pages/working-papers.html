@@ -15,9 +15,13 @@ author_profile: true
   {% include publication-list-item.html %}
 {% endif %}
   <li>Unexpected Work Incentives: How Cash Transfers Raise Refugee Men's Labor Supply (with A. Hızıroğlu Aygün, M.G. Kırdar, and Q. Stoeffler). Revise &amp; Resubmit. <a href="https://www.rfberlin.com/network-paper/unexpected-work-incentives-how-cash-transfers-raise-refugee-mens-labor-supply/">Download link</a></li>
+{% assign post = site.publications | where: "permalink", "/publication/2025-02-01-macroeconomics-longevity-health-retirement" | first %}
+{% if post %}
+  {% include publication-list-item.html %}
+{% endif %}
   <li>Where Backsliding Finds Its Audience: Regional Social Assistance and Anti-Democratic Attitudes in Turkey (with U. Öktem and E. Yörük). <em>Draft in preparation</em>.</li>
 {% for post in site.publications reversed %}
-  {% if post.category == "working_papers" and post.venue != "In progress" and post.permalink != "/publication/2025-05-02-from-elected-to-appointed-local-authoritarian-takeovers" %}
+  {% if post.category == "working_papers" and post.venue != "In progress" and post.permalink != "/publication/2025-05-02-from-elected-to-appointed-local-authoritarian-takeovers" and post.permalink != "/publication/2025-02-01-macroeconomics-longevity-health-retirement" and post.permalink != "/publication/2025-04-01-role-institutions-democracy-efficiency-sdgs" %}
     {% include publication-list-item.html %}
   {% endif %}
 {% endfor %}
@@ -26,8 +30,10 @@ author_profile: true
 <h2>Works in Progress</h2><hr />
 <ul>
 {% for post in site.publications reversed %}
-  {% if post.category == "working_papers" and post.venue == "In progress" %}
-    {% include publication-list-item.html %}
+  {% if post.category == "working_papers" %}
+    {% if post.venue == "In progress" or post.permalink == "/publication/2025-04-01-role-institutions-democracy-efficiency-sdgs" %}
+      {% include publication-list-item.html %}
+    {% endif %}
   {% endif %}
 {% endfor %}
 </ul>

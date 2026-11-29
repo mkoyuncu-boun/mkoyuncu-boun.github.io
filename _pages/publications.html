@@ -21,7 +21,7 @@ author_profile: true
       {% unless title_shown %}
         {% assign title_shown = true %}
       {% endunless %}
-      {% include publication-list-item.html %}
+      {% include publication-list-item.html show_year=true %}
     {% endfor %}
       </ul>
     {% endcapture %}
@@ -33,7 +33,7 @@ author_profile: true
 {% else %}
   <ul>
   {% for post in site.publications reversed %}
-    {% include publication-list-item.html %}
+    {% include publication-list-item.html show_year=true %}
   {% endfor %}
   </ul>
 {% endif %}
