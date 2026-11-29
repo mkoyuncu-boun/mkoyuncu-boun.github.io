@@ -21,7 +21,13 @@ author_profile: true
 <h2>Past Semesters</h2><hr />
 {% for post in site.teaching reversed %}
   {% assign course_year = post.date | date: "%Y" %}
-  {% unless course_year == current_year and post.term == current_term %}
-    {% include archive-single.html %}
-  {% endunless %}
+  {% if post.past_semester and post.permalink != "/teaching/2018-fall-ec471-development-economics" %}
+    {% unless course_year == current_year and post.term == current_term %}
+      {% include archive-single.html %}
+    {% endunless %}
+  {% endif %}
 {% endfor %}
+{% assign post = site.teaching | where: "permalink", "/teaching/2018-fall-ec471-development-economics" | first %}
+{% if post %}
+  {% include archive-single.html %}
+{% endif %}
